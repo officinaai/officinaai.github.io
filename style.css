@@ -33,7 +33,7 @@ section{padding:28px 0}
 .sheet{background:var(--card);border:2px solid var(--fg);padding:22px 24px;margin:18px 0}
 .stamp{display:inline-block;border:3px solid var(--rosso);color:var(--rosso);font-weight:700;letter-spacing:.12em;text-transform:uppercase;
   padding:4px 12px;transform:rotate(-4deg);font-size:14px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:12px}
 .day{border:2px solid var(--fg);background:var(--card);padding:16px 18px}
 .day b{display:block;color:var(--rosso);letter-spacing:.1em;text-transform:uppercase;font-size:13px}
 .num{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
