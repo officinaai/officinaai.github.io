@@ -1,0 +1,52 @@
+/* Officina AI · stile del sito. Colori: palette standard Rev. A (brand/colori.json).
+   Carattere: Cabin (Google Fonts, licenza libera) al posto di Neue Kabel, che ha licenza solo desktop. */
+:root{
+  --navy:#14213D; --carta:#EEF2EC; --rosso:#D62E1F; --petrolio:#1F4F5A; --lavagna:#24413A; --lamiera:#34383C;
+  --bg:var(--carta); --fg:var(--navy); --muted:rgba(20,33,61,.75); --line:rgba(20,33,61,.15); --card:#F7F9F6;
+  --font:"Cabin",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#0F1A30; --fg:var(--carta); --muted:rgba(238,242,236,.75); --line:rgba(238,242,236,.12); --card:#16243F;}
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.6 var(--font);
+  background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);
+  background-size:32px 32px}
+a{color:inherit;text-decoration-color:var(--rosso);text-decoration-thickness:2px;text-underline-offset:3px}
+a:hover{color:var(--rosso)}
+.wrap{max-width:860px;margin:0 auto;padding:0 max(18px,env(safe-area-inset-left))}
+header.top{border-bottom:2px solid var(--fg);background:var(--bg)}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:14px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;font-weight:700;letter-spacing:.06em;text-transform:uppercase;font-size:15px}
+.brand img{width:44px;height:auto}
+@media (prefers-color-scheme:dark){.brand img{filter:invert(1) hue-rotate(180deg) brightness(1.4)}}
+nav a{font-size:15px;margin-left:18px;text-decoration:none;font-weight:600}
+nav a[aria-current]{text-decoration:underline;text-decoration-color:var(--rosso)}
+.eyebrow{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--rosso);font-weight:700;margin:0 0 8px}
+h1{font-size:clamp(34px,6vw,58px);line-height:1.04;margin:0 0 16px;text-wrap:balance}
+h2{font-size:clamp(24px,3.6vw,32px);line-height:1.15;margin:0 0 12px;text-wrap:balance}
+h3{font-size:20px;margin:0 0 6px}
+.hero{padding:56px 0 36px}
+.lead{font-size:20px;color:var(--muted);max-width:60ch;margin:0}
+section{padding:28px 0}
+.sheet{background:var(--card);border:2px solid var(--fg);padding:22px 24px;margin:18px 0}
+.stamp{display:inline-block;border:3px solid var(--rosso);color:var(--rosso);font-weight:700;letter-spacing:.12em;text-transform:uppercase;
+  padding:4px 12px;transform:rotate(-4deg);font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:14px}
+.day{border:2px solid var(--fg);background:var(--card);padding:16px 18px}
+.day b{display:block;color:var(--rosso);letter-spacing:.1em;text-transform:uppercase;font-size:13px}
+.num{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+@media (max-width:560px){.num{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.num div{border:2px solid var(--fg);background:var(--card);padding:12px 14px}
+.num strong{display:block;font-size:30px;line-height:1.1;font-variant-numeric:tabular-nums}
+.num span{font-size:14px;color:var(--muted)}
+.step{border-left:4px solid var(--rosso);padding:4px 0 4px 18px;margin:26px 0}
+.step .when{font-size:13px;color:var(--muted);letter-spacing:.06em;text-transform:uppercase}
+.step dl{display:grid;grid-template-columns:max-content 1fr;gap:4px 14px;margin:10px 0 0;font-size:16px}
+.step dt{font-weight:700}
+.step dd{margin:0;color:var(--muted)}
+@media (max-width:520px){.step dl{grid-template-columns:1fr}.step dd{margin-bottom:6px}}
+.note{font-style:italic;color:var(--rosso)}
+footer{border-top:2px solid var(--fg);margin-top:40px}
+footer .wrap{padding-block:18px;font-size:14px;color:var(--muted);display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-between}
