@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Il tuo JARVIS: un secondo cervello che ti risponde · Officina AI</title>
+<meta name="description" content="Guida in italiano, passo passo e su tre livelli: metti i tuoi documenti in un progetto di Claude, ChatGPT o Gemini Notebook e fagli domande. Poi Obsidian e, per i più curiosi, Claude Code e un assistente a voce.">
+<link rel="icon" href="../img/logo-400.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../style.css">
+<style>
+.cartiglio{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,140px),1fr));border:2px solid var(--fg);background:var(--card);margin:18px 0}
+.cartiglio div{border:1px solid var(--line);padding:8px 10px}
+.cartiglio span{display:block;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+ol.passi{padding-left:0;list-style:none;counter-reset:p}
+ol.passi>li{counter-increment:p;border-left:4px solid var(--rosso);padding:2px 0 2px 18px;margin:22px 0}
+ol.passi>li::before{content:"Passo " counter(p,decimal-leading-zero);display:block;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--rosso);font-weight:700}
+.livello{border-top:2px solid var(--fg);margin-top:40px;padding-top:6px}
+.livello .eyebrow{color:var(--rosso)}
+.indice{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:10px;margin:18px 0}
+.indice a{display:block;border:1px solid var(--line);background:var(--card);padding:12px 14px;text-decoration:none;color:inherit}
+.indice b{display:block}
+.indice span{font-size:14px;color:var(--muted)}
+.attenzione{border:2px solid var(--rosso);padding:12px 16px;margin:18px 0;background:var(--card)}
+.attenzione b:first-child{color:var(--rosso)}
+.tabella{overflow-x:auto}
+.tabella table{border-collapse:collapse;width:100%;font-size:15px}
+.tabella th,.tabella td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+.tabella th{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="../"><img src="../img/marchio.svg" alt="">Officina AI</a>
+  <nav><a href="../">Guide</a><a href="../cantiere.html">Il cantiere</a></nav>
+</div></header>
+
+<main class="wrap">
+  <section class="hero">
+    <p class="eyebrow">Progetti per tutti · N. 02</p>
+    <h1>Il tuo JARVIS: un secondo cervello che ti risponde.</h1>
+    <p class="lead">Tony Stark chiede a JARVIS e lui sa tutto. Tu puoi fare una cosa simile con i tuoi documenti: polizze, garanzie, libretti, contratti, appunti. Li metti in un unico posto e poi chiedi: «quando scade l'assicurazione?», «la lavatrice è ancora in garanzia?». L'AI risponde e ti dice da quale documento lo ha preso.</p>
+    <div class="cartiglio">
+      <div><span>Tempo</span>≈ 15 minuti (livello 1)</div>
+      <div><span>Difficoltà</span>Facile → per curiosi</div>
+      <div><span>Costo</span>0 € (livello 1, con limiti)</div>
+      <div><span>Verifica</span>fonti ufficiali · 27.12.2026</div>
+      <div><span>Rev.</span>A · 08.01.2027</div>
+    </div>
+    <div class="indice">
+      <a href="#livello-1"><b>Livello 1 · Per tutti</b><span>Un progetto in Claude, ChatGPT o Gemini Notebook. Gratis, dal telefono o dal computer.</span></a>
+      <a href="#livello-2"><b>Livello 2 · Avanzato</b><span>Gli appunti in Obsidian sul tuo computer, letti da Claude.</span></a>
+      <a href="#livello-3"><b>Livello 3 · Per i curiosi</b><span>Claude Code, una cartella con l'indice e il JARVIS a voce.</span></a>
+    </div>
+  </section>
+
+  <section>
+    <h2>Prima di iniziare: cosa non caricare</h2>
+    <div class="attenzione">
+      <p><b>I file che carichi vanno sui server del servizio.</b> Tienili fuori dal tuo secondo cervello:</p>
+      <ul>
+        <li>password, PIN e codici di accesso;</li>
+        <li>documenti d'identità, codice fiscale, IBAN e carte;</li>
+        <li>referti e dati sanitari;</li>
+        <li>documenti riservati del lavoro.</li>
+      </ul>
+      <p>Se un documento ti serve ma contiene uno di questi dati, copri la parte sensibile prima di caricarlo (una foto con la parte coperta va benissimo).</p>
+    </div>
+    <p><b>L'addestramento.</b> Con i piani personali gratuiti e a pagamento, ChatGPT e Claude possono usare quello che carichi per migliorare i modelli, a meno che tu non lo disattivi nelle impostazioni. In ChatGPT l'opzione è «Improve the model for everyone» (Controlli dei dati), in Claude è «Help Improve our AI models» (Impostazioni › Privacy): i nomi in italiano possono cambiare. Google dichiara che i contenuti di Gemini Notebook degli account personali non servono ad addestrare il prodotto, a meno che tu non mandi un feedback.</p>
+  </section>
+
+  <section class="livello" id="livello-1">
+    <p class="eyebrow">Livello 1 · Per tutti · ≈ 15 minuti · gratis</p>
+    <h2>Un progetto con i tuoi documenti</h2>
+    <p>Un «progetto» è una cartella dentro la chat: ci metti i documenti e un'istruzione fissa, e ogni volta che fai una domanda lì dentro l'AI li ha sotto mano. Scegli uno dei tre:</p>
+    <div class="tabella"><table>
+      <thead><tr><th>Dove</th><th>Gratis</th><th>Bene per</th></tr></thead>
+      <tbody>
+        <tr><td><b>Claude</b> · Progetti</td><td>Sì, fino a 5 progetti</td><td>documenti lunghi e istruzioni precise</td></tr>
+        <tr><td><b>ChatGPT</b> · Progetti</td><td>Sì, 5 file per progetto (25 con Go e Plus)</td><td>chi usa già ChatGPT ogni giorno</td></tr>
+        <tr><td><b>Gemini Notebook</b> (l'ex NotebookLM di Google)</td><td>Sì, fino a 50 fonti per notebook</td><td>risposte con la fonte citata nel testo; disponibile in Italia</td></tr>
+      </tbody>
+    </table></div>
+    <p class="note">I nomi dei menu cambiano spesso: se non trovi un pulsante, cerca la voce «Progetti» (o «Notebook») nella barra laterale.</p>
+
+    <ol class="passi">
+      <li><h3>Raccogli i documenti</h3>
+        <p>Parti da un tema solo, per esempio «Casa»: polizze (auto, casa), garanzie e scontrini degli elettrodomestici, libretto della caldaia, contratti di luce, gas e telefono, preventivi, appunti. Vanno bene PDF e foto. In ChatGPT carica le foto come immagini, non dentro un PDF: nei progetti le immagini contenute nei PDF possono essere ignorate.</p>
+        <p>Dai ai file nomi chiari, con la data davanti: <b>2026-03 Polizza auto.pdf</b>, <b>2025-11 Garanzia lavatrice.jpg</b>. L'AI ritrova meglio quello che ha un nome sensato, e anche tu.</p></li>
+      <li><h3>Crea il progetto</h3>
+        <ul>
+          <li><b>Claude</b>: nella barra laterale apri «Progetti» e crea un nuovo progetto, per esempio «Casa».</li>
+          <li><b>ChatGPT</b>: nella barra laterale scegli «Nuovo progetto».</li>
+          <li><b>Gemini Notebook</b>: crea un nuovo notebook. Ogni notebook è separato dagli altri: uno per tema.</li>
+        </ul></li>
+      <li><h3>Scrivi la regola fissa</h3>
+        <p>Incollala nelle istruzioni del progetto: in Claude «Imposta istruzioni del progetto», in ChatGPT menu ••• › Impostazioni progetto. In Gemini Notebook scrivila come primo messaggio. È la parte più importante: costringe l'AI a usare solo i tuoi documenti e a dirti da dove prende le risposte.</p>
+        <div class="prompt"><small>Istruzioni del progetto</small>Sei il mio archivio di casa. Rispondi solo con i documenti caricati in questo progetto e dimmi sempre da quale documento prendi l'informazione, con la data. Se l'informazione non c'è, scrivi «non c'è nei documenti» e non inventare. Quando parli di scadenze, metti la data in formato giorno/mese/anno.</div></li>
+      <li><h3>Carica i documenti</h3>
+        <p>Aggiungili alla parte «file» o «conoscenza» del progetto (in Gemini Notebook: «fonti»). Prima di caricare, ricontrolla la lista di cosa non caricare qui sopra.</p></li>
+      <li><h3>Fai le domande</h3>
+        <div class="prompt"><small>Scadenze</small>Quali scadenze ho nei prossimi tre mesi? Mettile in ordine di data, con il documento da cui vengono.</div>
+        <div class="prompt"><small>Garanzie</small>Quali elettrodomestici sono ancora in garanzia? Per ognuno dimmi fino a quando e cosa serve per usarla.</div>
+        <div class="prompt"><small>Contratti</small>Riassumi il contratto della luce in cinque righe: prezzo, durata, come si disdice e penali.</div></li>
+      <li><h3>Tienilo vivo</h3>
+        <p>Quando arriva un documento nuovo, aggiungilo subito. Una volta al mese, chiedi un riepilogo:</p>
+        <div class="prompt"><small>Riepilogo del mese</small>Fammi il riepilogo del mese: scadenze nelle prossime otto settimane, garanzie che finiscono entro sei mesi e documenti che sembrano mancare (per esempio una polizza senza la quietanza dell'ultimo pagamento).</div></li>
+    </ol>
+  </section>
+
+  <section class="livello" id="livello-2">
+    <p class="eyebrow">Livello 2 · Avanzato · ≈ 1 ora · gratis o abbonamento</p>
+    <h2>Gli appunti sul tuo computer, letti da Claude</h2>
+    <p>Al livello 1 i documenti stanno nel servizio. Qui gli appunti restano sul tuo computer, in file di testo che puoi aprire con qualunque programma, e l'AI li legge quando glielo chiedi.</p>
+    <ol class="passi">
+      <li><h3>Installa Obsidian</h3>
+        <p>Obsidian è un'app per prendere appunti, gratis senza limiti per uso personale e senza registrazione. Salva le note sul tuo computer come semplici file di testo (Markdown): se un giorno smetti di usarla, i file restano tuoi.</p></li>
+      <li><h3>Crea la cassaforte degli appunti</h3>
+        <p>In Obsidian una cartella di note si chiama «vault». Creane una, per esempio «Secondo cervello», con poche cartelle e poco annidate: <b>Casa</b>, <b>Lavoro</b>, <b>Idee</b>, <b>Diario</b>. Una nota per argomento, con un titolo chiaro.</p></li>
+      <li><h3>Collega Claude alla cartella</h3>
+        <p>Nell'app Claude per computer (macOS 13 o successivo, oppure Windows) apri Impostazioni › App desktop › Estensioni, sfoglia le estensioni e aggiungi quella per l'accesso ai file, scegliendo solo la cartella del vault. Con i piani a pagamento c'è anche Cowork, che lavora sulle cartelle che colleghi.</p>
+        <div class="prompt"><small>Da scrivere in Claude</small>Leggi le note nella cartella Casa e preparami una nota nuova «Scadenze 2027» con tutte le date che trovi, in ordine, e per ognuna il nome della nota da cui viene. Non modificare le altre note.</div></li>
+      <li><h3>Dai a Claude il permesso minimo</h3>
+        <p>Collega solo la cartella del vault, non tutto il disco. Se chiedi a Claude di scrivere o spostare file, controlla cosa ha fatto prima di chiedere altro.</p></li>
+    </ol>
+  </section>
+
+  <section class="livello" id="livello-3">
+    <p class="eyebrow">Livello 3 · Per i curiosi · abbonamento Pro o superiore</p>
+    <h2>Claude Code, un indice e il JARVIS a voce</h2>
+    <p>Claude Code è la versione di Claude che lavora dal terminale, dentro le cartelle del tuo computer. Serve un abbonamento Pro o superiore: il piano gratuito non lo include.</p>
+    <ol class="passi">
+      <li><h3>Installa Claude Code</h3>
+        <p>Su Mac (macOS 13 o successivo) apri il Terminale e incolla:</p>
+        <div class="prompt"><small>Terminale</small>curl -fsSL https://claude.ai/install.sh | bash</div>
+        <p>Poi apri un nuovo Terminale e controlla con <b>claude --version</b>. Le istruzioni per Windows e Linux sono nella documentazione ufficiale (link in fondo).</p></li>
+      <li><h3>Scrivi l'indice: il file CLAUDE.md</h3>
+        <p>Nella cartella del tuo secondo cervello crea un file <b>CLAUDE.md</b>: sono le istruzioni che Claude Code legge ogni volta che lavora lì. Tienilo corto (meno di 200 righe) e usalo come indice: dove sta cosa e quali regole seguire.</p>
+        <div class="prompt"><small>CLAUDE.md di esempio</small># Il mio secondo cervello
+Cartelle: Casa/ (documenti e scadenze), Lavoro/ (appunti delle riunioni), Idee/, Diario/ (una nota al giorno, nome AAAA-MM-GG).
+Regole:
+- Rispondi usando le note di questa cartella e cita sempre il nome della nota.
+- Se un'informazione non c'è, dillo: non inventare.
+- Non cancellare e non spostare file senza chiedermelo.
+- Le date sempre in formato giorno/mese/anno.</div>
+        <p>È lo stesso metodo con cui lavora Officina AI: una cartella con un CLAUDE.md che fa da indice.</p></li>
+      <li><h3>Fai tenere in ordine gli appunti all'AI</h3>
+        <p>Andrej Karpathy ha descritto l'idea dell'«LLM Wiki»: invece di cercare tra appunti sparsi, chiedi all'AI di mantenere una piccola enciclopedia personale, con una pagina per argomento, aggiornata ogni volta che aggiungi qualcosa. Il suo testo è pensato per essere incollato direttamente in Claude Code (link in fondo).</p>
+        <p>Se usi Obsidian, le skill ufficiali di Obsidian (licenza MIT) insegnano a Claude Code a scrivere note nel formato giusto:</p>
+        <div class="prompt"><small>Terminale</small>claude plugin marketplace add obsidianmd/obsidian-skills
+claude plugin install obsidian@obsidian-skills</div></li>
+      <li><h3>Il JARVIS a voce (solo se sai cosa stai facendo)</h3>
+        <p>Su GitHub ci sono assistenti a voce che fanno da «JARVIS» per Claude Code. Il più seguito, <b>ethanplusai/jarvis</b> (circa 1.100 stelle), ti fa parlare con il Mac e ti avvisa a voce quando una sessione di Claude Code ha bisogno di te.</p>
+        <div class="attenzione">
+          <p><b>Prima di installarlo, sappi che:</b></p>
+          <ul>
+            <li>funziona solo su Mac, con Chrome, Python e Node.js;</li>
+            <li>la voce richiede una chiave di un servizio esterno (Fish Audio);</li>
+            <li>è gratis solo per uso personale, non commerciale;</li>
+            <li>avvia Claude Code <b>senza chiedere conferme</b> prima di agire: può modificare o cancellare file da solo. Usalo solo su un computer senza dati importanti, o non usarlo.</li>
+          </ul>
+        </div></li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>Errori comuni</h2>
+    <ul>
+      <li><b>Buttare dentro tutto</b>: un progetto per tema funziona meglio di un unico calderone.</li>
+      <li><b>Fidarsi senza aprire la fonte</b>: per scadenze e importi, apri il documento citato. Una data sbagliata costa cara.</li>
+      <li><b>Dimenticare di aggiornarlo</b>: un secondo cervello vecchio di sei mesi dà risposte vecchie di sei mesi.</li>
+      <li><b>Caricare dati sensibili</b>: rileggi la lista all'inizio.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Fonti e crediti</h2>
+    <ul>
+      <li>Anthropic, <a href="https://support.claude.com/en/articles/9517075-what-are-projects">«What are projects?»</a>: i progetti sono disponibili anche con l'account gratuito, fino a 5 (support.claude.com, letto il 27/12/2026).</li>
+      <li>OpenAI, <a href="https://help.openai.com/en/articles/10169521-projects-in-chatgpt">«Projects in ChatGPT»</a>: 5 file per progetto con il piano Free, 25 con Go e Plus (help.openai.com, letto il 27/12/2026).</li>
+      <li>OpenAI, <a href="https://help.openai.com/en/articles/7730893">«Data controls in ChatGPT»</a>: l'opzione «Improve the model for everyone» (help.openai.com).</li>
+      <li>Google, <a href="https://support.google.com/notebooklm/answer/16164461">«Learn about Gemini Notebook»</a>: risposte con citazioni, Italia tra i paesi supportati, contenuti degli account personali non usati per l'addestramento salvo feedback (support.google.com).</li>
+      <li>Anthropic, informativa sulla privacy in vigore dal 10/12/2026 (<a href="https://www.anthropic.com/privacy">anthropic.com/privacy</a>); <a href="https://privacy.claude.com/en/articles/12109829-how-do-i-change-my-model-improvement-privacy-settings">come cambiare l'impostazione sull'addestramento</a>.</li>
+      <li>Obsidian, pagina dei prezzi e home page: gratis per uso personale, note salvate in locale come file Markdown (<a href="https://obsidian.md/">obsidian.md</a>).</li>
+      <li>Anthropic, <a href="https://support.claude.com/en/articles/10065433-installing-claude-desktop">«Installing Claude Desktop»</a> e <a href="https://support.claude.com/en/articles/10949351-getting-started-with-local-mcp-servers-on-claude-desktop">«Getting started with local MCP servers on Claude Desktop»</a>.</li>
+      <li>Claude Code, <a href="https://code.claude.com/docs/en/setup">«Set up Claude Code»</a> e <a href="https://code.claude.com/docs/en/memory">«Memory»</a>: requisiti, installazione e file CLAUDE.md.</li>
+      <li>Andrej Karpathy, <a href="https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f">«llm-wiki.md»</a>, 4 aprile 2026.</li>
+      <li><a href="https://github.com/obsidianmd/obsidian-skills">obsidianmd/obsidian-skills</a> su GitHub (licenza MIT).</li>
+      <li><a href="https://github.com/ethanplusai/jarvis">ethanplusai/jarvis</a> su GitHub: requisiti e avvertenze dal README.</li>
+      <li>Per approfondire: Nate Herk, <a href="https://www.skool.com/ai-automation-society/new-video-every-level-of-a-claude-second-brain-explained">«Every Level of a Claude Second Brain Explained»</a> (cinque livelli, da un CLAUDE.md a un sistema sempre acceso); Cole Medin, kit <a href="https://github.com/coleam00/second-brain-starter">«second-brain-starter»</a> su GitHub.</li>
+      <li>JARVIS è l'assistente di Tony Stark nei film Marvel: qui è solo un paragone. Nessuna immagine o marchio Marvel è usato in questa guida.</li>
+      <li><b>Come l'abbiamo verificata</b>: i passi del livello 1 vengono dalle pagine ufficiali (27/12/2026). La regola fissa l'abbiamo provata con Claude su quattro documenti inventati: tre risposte giuste con il documento citato, e «non c'è» alla domanda su un documento che mancava. I livelli 2 e 3 vengono dalla documentazione di Obsidian, di Anthropic e dai README dei progetti: non li abbiamo installati. Se la provi, raccontaci nei commenti com'è andata. Se uno strumento cambia, la guida passa alla Rev. B e lo scriviamo qui.</li>
+    </ul>
+  </section>
+</main>
+
+<footer><div class="wrap">
+  <span>Officina AI · <a href="https://www.instagram.com/officinaai.it/">@officinaai.it</a></span>
+  <span>Fatto con Claude (AI). Le idee dei progetti sono dei loro creatori, sempre citati.</span>
+</div></footer>
+<script>
+document.querySelectorAll('.prompt').forEach(function(box){
+  var etichetta = box.querySelector('small');
+  if (etichetta) box.removeChild(etichetta);
+  var testo = box.textContent.replace(/^\s+|\s+$/g, '');
+  box.textContent = '';
+  var barra = document.createElement('div'); barra.className = 'prompt-barra';
+  if (etichetta) barra.appendChild(etichetta);
+  var btn = document.createElement('button'); btn.type = 'button'; btn.className = 'copia'; btn.textContent = 'Copia';
+  btn.addEventListener('click', function(){
+    navigator.clipboard.writeText(testo).then(function(){ btn.textContent = 'Copiato ✓'; setTimeout(function(){ btn.textContent = 'Copia'; }, 1800); });
+  });
+  barra.appendChild(btn);
+  var corpo = document.createElement('code'); corpo.className = 'prompt-testo'; corpo.textContent = testo;
+  box.appendChild(barra); box.appendChild(corpo);
+});
+</script>
+</body>
+</html>
