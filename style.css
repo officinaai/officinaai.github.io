@@ -51,7 +51,7 @@ section{padding:28px 0}
 footer{border-top:2px solid var(--fg);margin-top:40px}
 footer .wrap{padding-block:18px;font-size:14px;color:var(--muted);display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-between}
 
-/* Frasi da copiare (scelta di Giuseppe, 27/12): azzurro cianografia chiaro, riga blu, IBM Plex Mono, pulsante Copia */
+/* Frasi da copiare (scelta di Joe Token, 27/12): azzurro cianografia chiaro, riga blu, IBM Plex Mono, pulsante Copia */
 .prompt{background:#E4EBF5;color:#14213D;border:1px solid rgba(27,74,134,.35);border-left:4px solid #1B4A86;border-radius:6px;margin:12px 0;overflow:hidden}
 .prompt-barra{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 12px;border-bottom:1px solid rgba(27,74,134,.2)}
 .prompt small{display:block;font:700 11px/1 var(--font);letter-spacing:.14em;text-transform:uppercase;color:#1B4A86;margin:0}
