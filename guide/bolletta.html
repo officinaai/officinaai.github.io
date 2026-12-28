@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>La tua bolletta è competitiva? Scoprilo con l'AI · Officina AI</title>
+<meta name="description" content="Guida in italiano, passo passo: fai leggere all'AI la bolletta di luce o gas, trova i numeri giusti e confronta le offerte sul Portale Offerte, pubblico e gratuito.">
+<link rel="icon" href="../img/logo-400.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../style.css">
+<style>
+.cartiglio{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,140px),1fr));border:2px solid var(--fg);background:var(--card);margin:18px 0}
+.cartiglio div{border:1px solid var(--line);padding:8px 10px}
+.cartiglio span{display:block;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+ol.passi{padding-left:0;list-style:none;counter-reset:p}
+ol.passi>li{counter-increment:p;border-left:4px solid var(--rosso);padding:2px 0 2px 18px;margin:22px 0}
+ol.passi>li::before{content:"Passo " counter(p,decimal-leading-zero);display:block;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--rosso);font-weight:700}
+.livello{border-top:2px solid var(--fg);margin-top:40px;padding-top:6px}
+.livello .eyebrow{color:var(--rosso)}
+.indice{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:10px;margin:18px 0}
+.indice a{display:block;border:1px solid var(--line);background:var(--card);padding:12px 14px;text-decoration:none;color:inherit}
+.indice b{display:block}
+.indice span{font-size:14px;color:var(--muted)}
+.attenzione{border:2px solid var(--rosso);padding:12px 16px;margin:18px 0;background:var(--card)}
+.attenzione b:first-child{color:var(--rosso)}
+.tabella{overflow-x:auto}
+.tabella table{border-collapse:collapse;width:100%;font-size:15px}
+.tabella th,.tabella td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+.tabella th{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="../"><img src="../img/marchio.svg" alt="">Officina AI</a>
+  <nav><a href="../">Guide</a><a href="../cantiere.html">Il cantiere</a></nav>
+</div></header>
+
+<main class="wrap">
+<section class="hero">
+    <p class="eyebrow">Progetti per tutti · N. 03</p>
+    <h1>La tua bolletta è competitiva? Scoprilo con l'AI.</h1>
+    <p class="lead">L'AI legge la bolletta e ti tira fuori i numeri che contano. Il confronto lo fai tu, sul Portale Offerte: pubblico e gratuito.</p>
+    <div class="cartiglio">
+      <div><span>Tempo</span>≈ 15 minuti</div>
+      <div><span>Difficoltà</span>Facile</div>
+      <div><span>Costo</span>0 €</div>
+      <div><span>Verifica</span>fonti ufficiali e prova · 28.12.2026</div>
+      <div><span>Rev.</span>A · 15.01.2027</div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Cosa serve</h2>
+    <ul>
+      <li>una bolletta recente della luce o del gas, in PDF o in foto, con <b>tutte le pagine</b>: i dati utili stanno soprattutto sulla prima e sulla seconda;</li>
+      <li>un'AI che legge i file: ChatGPT, Claude o Gemini;</li>
+      <li>il <a href="https://www.ilportaleofferte.it/">Portale Offerte</a>, il sito pubblico per confrontare le offerte di luce e gas.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>I passi</h2>
+    <ol class="passi">
+      <li><h3>Copri i tuoi dati</h3>
+        <p>Prima di caricare la bolletta copri nome, indirizzo, codice fiscale, codice cliente, IBAN e il codice della fornitura: <b>POD</b> per la luce, <b>PDR</b> per il gas. Per leggere i prezzi non servono.</p>
+        <div class="attenzione"><p><b>Copri davvero.</b> In un PDF un rettangolo nero disegnato sopra può lasciare il testo leggibile sotto. Il modo semplice: copri i dati con un foglietto e fai una foto, oppure fai uno screenshot della pagina già coperta e carica quello.</p></div>
+        <p><b>L'addestramento.</b> ChatGPT e Claude, con i piani personali, possono usare quello che carichi per migliorare i modelli, a meno che tu non lo disattivi: in ChatGPT nei Controlli dei dati («Improve the model for everyone»), in Claude in Impostazioni › Privacy («Help Improve our AI models»). I nomi in italiano possono cambiare.</p></li>
+      <li><h3>Falla leggere all'AI</h3>
+        <p>In bolletta ci sono due prezzi al kWh, ed è facile confonderli. Il <b>prezzo medio dello Scontrino dell'energia</b> comprende anche rete e oneri, che non dipendono dal contratto. Il prezzo della tua offerta sta nel <b>Box dell'offerta</b>. Questa frase chiede quello giusto:</p>
+        <div class="prompt"><small>Per la luce</small>Leggi questa bolletta della luce e fammi una tabella con tre colonne: dato, valore, riquadro della bolletta in cui l'hai trovato. Mi servono: 1) consumo annuo aggiornato in kWh (non il consumo del periodo); 2) prezzo dell'energia per la vendita in €/kWh, dal Box dell'offerta (non il prezzo medio dello Scontrino); 3) quota fissa di vendita in €/mese; 4) prezzo fisso o variabile; 5) monorario o a fasce; 6) scadenza delle condizioni economiche; 7) oneri di recesso anticipato; 8) codice offerta; 9) potenza impegnata. Se un dato non c'è, scrivi «non c'è»: non calcolarlo e non inventarlo.</div>
+        <div class="prompt"><small>Per il gas</small>Leggi questa bolletta del gas e fammi una tabella con tre colonne: dato, valore, riquadro della bolletta in cui l'hai trovato. Mi servono: 1) consumo annuo aggiornato in Smc (non il consumo del periodo); 2) prezzo del gas per la vendita in €/Smc, dal Box dell'offerta (non il prezzo medio dello Scontrino); 3) quota fissa di vendita; 4) prezzo fisso o variabile; 5) scadenza delle condizioni economiche; 6) codice offerta. Se un dato non c'è, scrivi «non c'è»: non calcolarlo e non inventarlo.</div></li>
+      <li><h3>Ricontrolla i numeri</h3>
+        <p>Apri la bolletta accanto alla tabella e controlla le righe una per una. Ecco dove guardare:</p>
+        <div class="tabella"><table>
+          <thead><tr><th>Dato</th><th>Dove sta in bolletta</th></tr></thead>
+          <tbody>
+            <tr><td><b>Consumo annuo aggiornato</b></td><td>Frontespizio (prima pagina)</td></tr>
+            <tr><td><b>Scadenza delle condizioni economiche</b></td><td>Frontespizio e Box dell'offerta</td></tr>
+            <tr><td><b>Codice offerta, prezzo, fisso o variabile</b></td><td>Box dell'offerta (seconda facciata)</td></tr>
+            <tr><td><b>Oneri di recesso anticipato</b></td><td>Box dell'offerta</td></tr>
+            <tr><td><b>Quanto hai pagato, voce per voce</b></td><td>Scontrino dell'energia (seconda facciata)</td></tr>
+          </tbody>
+        </table></div>
+        <p class="note">Questa struttura è obbligatoria dal 1° luglio 2025. Su una bolletta più vecchia i riquadri possono essere diversi.</p></li>
+      <li><h3>Confronta sul Portale Offerte</h3>
+        <p>Vai su <a href="https://www.ilportaleofferte.it/">ilportaleofferte.it</a>, scegli luce, gas o tutte e due, e inserisci il tuo Comune o CAP. Hai due strade:</p>
+        <ul>
+          <li><b>con SPID o CIE</b>: il Portale compila i campi con i tuoi consumi storici;</li>
+          <li><b>senza accesso</b>: inserisci tu il consumo annuo che hai trovato in bolletta.</li>
+        </ul>
+        <p>Guarda la <b>spesa annua stimata</b>, non solo il prezzo al kWh: dentro ci sono anche i costi fissi. Se qualcuno ti ha proposto un'offerta, puoi inserire il suo codice e confrontarla con le altre.</p></li>
+      <li><h3>Prima di firmare, fatti spiegare le differenze</h3>
+        <p>Trovata un'offerta che ti interessa, copia le sue condizioni e chiedi:</p>
+        <div class="prompt"><small>Confronto</small>Queste sono le condizioni della mia offerta attuale e quelle di un'offerta nuova. Fammi una tabella con: prezzo, quota fissa, prezzo fisso o variabile, durata, oneri di recesso, servizi aggiuntivi. Sotto, scrivi in parole semplici cosa cambia e quali domande dovrei fare al venditore. Usa solo i dati che ti ho dato e non dirmi quale scegliere.</div></li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>Se decidi di cambiare</h2>
+    <ul>
+      <li>Il cambio di venditore non ha costi e non interrompe la fornitura. Possono esserci l'imposta di bollo e un deposito cauzionale, se previsti dal nuovo contratto.</li>
+      <li><b>L'eccezione:</b> i contratti della <b>luce a prezzo fisso</b> con una scadenza possono prevedere un onere se te ne vai prima. Per questo nella frase c'è la voce «oneri di recesso anticipato».</li>
+      <li>Se firmi online, al telefono o fuori dai negozi del venditore, hai 14 giorni per ripensarci; 30 se il venditore è venuto a casa tua senza che lo chiedessi.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Errori comuni</h2>
+    <ul>
+      <li><b>Usare il consumo del periodo</b>: per il confronto serve quello di un anno.</li>
+      <li><b>Confrontare il prezzo medio con quello di un'offerta</b>: nel prezzo medio ci sono anche rete e oneri.</li>
+      <li><b>Chiedere all'AI l'offerta migliore</b>: i prezzi cambiano e può inventarli. Valgono quelli del Portale.</li>
+      <li><b>Fidarsi della prima lettura</b>: una virgola sbagliata cambia tutto.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Fonti e crediti</h2>
+    <ul>
+      <li><a href="https://www.ilportaleofferte.it/portaleOfferte/it/confronto-tariffe-prezzi-luce-gas.page">Portale Offerte, «Confronta le offerte»</a> e <a href="https://www.ilportaleofferte.it/portaleOfferte/it/cambio-fornitore-energia-elettrica-gestore-gas-luce.page">«Cambio venditore»</a> (letti il 28/12/2026).</li>
+      <li>ARERA, <a href="https://www.arera.it/bolletta/bolletta-dellelettricita/come-e-fatta-la-bolletta">«Come è fatta la bolletta»</a>, <a href="https://www.arera.it/bolletta/bolletta-dellelettricita/condizioni-di-fornitura">«Condizioni di fornitura»</a>, <a href="https://www.arera.it/bolletta/bolletta-dellelettricita/consumi-e-letture">«Consumi e letture»</a> e <a href="http://www.arera.it/comunicati-stampa/dettaglio/energia-1-luglio-nuova-bolletta-luce-gas-piu-chiara-e-comprensibile">comunicato sulla nuova bolletta</a> (30/6/2025).</li>
+      <li>ARERA, <a href="https://www.arera.it/atlante-per-il-consumatore/elettricita/il-mercato-dellenergia/il-mercato-libero/cambiare-venditore-ha-un-costo">«Cambiare venditore ha un costo?»</a> e <a href="https://www.arera.it/atlante-per-il-consumatore/gas/il-mercato-dellenergia/il-mercato-libero/quanto-tempo-serve-per-passare-dal-vecchio-al-nuovo-venditore">tempi e ripensamento</a>.</li>
+      <li>OpenAI, <a href="https://help.openai.com/en/articles/7730893">«Data controls in ChatGPT»</a>, e Anthropic, <a href="https://privacy.claude.com/en/articles/12109829-how-do-i-change-my-model-improvement-privacy-settings">come cambiare l'impostazione sull'addestramento</a> (letti il 27/12/2026).</li>
+      <li><b>Come l'abbiamo verificata</b>: abbiamo provato le tre frasi con Claude (Sonnet 5.6) su dati inventati: un'immagine per la bolletta della luce, un testo per il gas e per il confronto. Ha letto bene i dati presenti e ha scritto «non c'è» per quelli che mancavano. Non abbiamo provato ChatGPT e Gemini, né una bolletta vera. I passi sul Portale vengono dalle sue pagine ufficiali.</li>
+      <li>Questa guida ti aiuta a leggere la bolletta: non è una consulenza e non consiglia nessun venditore.</li>
+    </ul>
+  </section>
+</main>
+
+<footer><div class="wrap">
+  <span>Officina AI · <a href="https://www.instagram.com/officinaai.it/">@officinaai.it</a></span>
+  <span>Fatto con Claude (AI). Le idee dei progetti sono dei loro creatori, sempre citati.</span>
+</div></footer>
+<script>
+document.querySelectorAll('.prompt').forEach(function(box){
+  var etichetta = box.querySelector('small');
+  if (etichetta) box.removeChild(etichetta);
+  var testo = box.textContent.replace(/^\s+|\s+$/g, '');
+  box.textContent = '';
+  var barra = document.createElement('div'); barra.className = 'prompt-barra';
+  if (etichetta) barra.appendChild(etichetta);
+  var btn = document.createElement('button'); btn.type = 'button'; btn.className = 'copia'; btn.textContent = 'Copia';
+  btn.addEventListener('click', function(){
+    navigator.clipboard.writeText(testo).then(function(){ btn.textContent = 'Copiato ✓'; setTimeout(function(){ btn.textContent = 'Copia'; }, 1800); });
+  });
+  barra.appendChild(btn);
+  var corpo = document.createElement('code'); corpo.className = 'prompt-testo'; corpo.textContent = testo;
+  box.appendChild(barra); box.appendChild(corpo);
+});
+</script>
+</body>
+</html>
